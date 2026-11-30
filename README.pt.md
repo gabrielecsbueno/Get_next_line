@@ -1,8 +1,26 @@
-# get_next_line
+<div align="center">
+
+# 📄 get_next_line
+
+### Função em C que lê e retorna uma linha por vez a partir de um file descriptor
+
+<br>
+
+<img src="https://skillicons.dev/icons?i=c" height="48" alt="C">
+
+![Função](https://img.shields.io/badge/fun%C3%A7%C3%A3o-get__next__line-brightgreen?style=flat-square)
+![Buffer](https://img.shields.io/badge/BUFFER__SIZE-40-blue?style=flat-square)
+![Flags](https://img.shields.io/badge/cc-Wall_Wextra_Werror-A42E2B?style=flat-square)
+![Plataforma](https://img.shields.io/badge/plataforma-Linux_%C2%B7_macOS-lightgrey?style=flat-square&logo=linux&logoColor=white)
+
+
+**Português** · [English](README.md) · [Español](README.es.md)
+
+</div>
 
 ---
 
-## Descrição
+## 📌 Descrição
 
 `get_next_line` é uma função em C que lê e retorna uma linha por vez a partir de um file descriptor.
 A cada chamada, a função avança para a próxima linha, permitindo iterar sobre o conteúdo de um arquivo (ou da entrada padrão) sem carregar tudo na memória de uma vez.
@@ -15,13 +33,32 @@ char *get_next_line(int fd);
 
 Retorna a linha lida (incluindo o `\n` ao final, quando presente) ou `NULL` ao atingir o fim do arquivo ou em caso de erro. A memória retornada deve ser liberada pelo chamador.
 
+**Linguagem:** C
+
 ---
 
-## Lógica de implementação
+## 🏗️ Arquivos do projeto
+
+```bash
+get_next_line/
+│
+├── get_next_line.c        # Lógica principal da função
+├── get_next_line_utils.c  # Funções auxiliares de string
+├── get_next_line.h        # Header com protótipos e define de BUFFER_SIZE
+├── main.c                 # Programa de teste
+│
+├── README.md              # English
+├── README.es.md           # Español
+└── README.pt.md           # Português
+```
+
+---
+
+## 🧠 Lógica de implementação
 
 A implementação é baseada em um **buffer estático** (`remainder`) que persiste entre chamadas e acumula os bytes lidos além da linha atual.
 
-### Fluxo principal
+### 🔄 Fluxo principal
 
 1. **`get_next_line`** — função pública que orquestra o processo:
    - Valida o `fd` e o `BUFFER_SIZE`.
@@ -34,7 +71,9 @@ A implementação é baseada em um **buffer estático** (`remainder`) que persis
 
 4. **`ft_free_remainder`** — libera e anula o `remainder` em situações de erro ou fim de arquivo, evitando vazamentos de memória.
 
-### Funções auxiliares (`get_next_line_utils.c`)
+---
+
+### 🧰 Funções auxiliares (`get_next_line_utils.c`)
 
 | Função | Descrição |
 |---|---|
@@ -43,50 +82,55 @@ A implementação é baseada em um **buffer estático** (`remainder`) que persis
 | `ft_strjoin` | Concatena duas strings em uma nova alocação |
 | `ft_substr` | Extrai uma substring a partir de índice e tamanho |
 
-### `BUFFER_SIZE`
+---
+
+### ⚙️ `BUFFER_SIZE`
 
 O tamanho do buffer de leitura é configurável em tempo de compilação via a flag `-D BUFFER_SIZE=N`.
 O valor padrão definido no header é `40`.
 
 ---
 
-## Compilação
+## 💻 Compilação
 
-### Compilar com o `main.c` de teste
+Compilar com o `main.c` de teste:
 
 ```bash
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c get_next_line_utils.c main_de_teste.c -o gnl
 ./gnl nome_do_arquivo.txt
 ```
 
-### Compilar apenas os arquivos da função (para uso como biblioteca)
+Compilar apenas os arquivos da função (para uso como biblioteca):
 
 ```bash
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -c get_next_line.c get_next_line_utils.c
 ```
 
-### Verificar vazamentos de memória (macOS)
+Verificar vazamentos de memória (macOS):
 
 ```bash
 cc -Wall -Wextra -Werror -g -D BUFFER_SIZE=42 *.c -o gnl
 leaks --atExit -- ./gnl arquivo.txt
 ```
 
-### Verificar vazamentos de memória (Linux com Valgrind)
+Verificar vazamentos de memória (Linux com Valgrind):
 
 ```bash
 cc -Wall -Wextra -Werror -g -D BUFFER_SIZE=42 *.c -o gnl
 valgrind --leak-check=full --show-leak-kinds=all -s --track-origins=yes ./gnl arquivo.txt
 ```
 
+> 💡 As três flags `-Wall -Wextra -Werror` são obrigatórias na 42: qualquer warning vira erro de compilação.
+
 ---
 
-## Arquivos do projeto
+<div align="center">
 
-```
-get_next_line/
-├── get_next_line.c        # Lógica principal da função
-├── get_next_line_utils.c  # Funções auxiliares de string
-├── get_next_line.h        # Header com protótipos e define de BUFFER_SIZE
-└── main.c                 # Programa de teste
-```
+### ✨ Nota
+
+Projeto **get_next_line** do cursus da [42](https://42.fr).
+
+
+![42](https://img.shields.io/badge/42-get__next__line-000000?style=for-the-badge&logo=42&logoColor=white)
+
+</div>
